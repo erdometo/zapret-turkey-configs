@@ -19,7 +19,9 @@ echo It is 100%% immune to router, mesh, Wi-Fi extender, or subnet changes.
 echo.
 
 set "BIN_DIR=%~dp0zapret-winws"
-set "ARGS=--wf-tcp=80,443 --wf-udp=443 --wf-raw-part=@\"%BIN_DIR%\windivert.filter\windivert_part.discord_media.txt\" --wf-raw-part=@\"%BIN_DIR%\windivert.filter\windivert_part.stun.txt\" --wf-raw-part=@\"%BIN_DIR%\windivert.filter\windivert_part.quic_initial_ietf.txt\" --filter-tcp=80 --dpi-desync=fake,fakedsplit --dpi-desync-autottl=2 --dpi-desync-fooling=md5sig --new --filter-tcp=443 --dpi-desync=multidisorder --dpi-desync-split-pos=2,midsld --dpi-desync-split-seqovl=1 --new --filter-l7=quic --dpi-desync=fake --dpi-desync-repeats=11 --new --filter-l7=discord,stun --dpi-desync=fake"
+set "EXCLUDE=%BIN_DIR%\files\exclude-hosts.txt"
+set "AUTOLIST=%BIN_DIR%\files\autohostlist.txt"
+set "ARGS=--wf-tcp=80,443 --wf-udp=443 --wf-raw-part=@\"%BIN_DIR%\windivert.filter\windivert_part.discord_media.txt\" --wf-raw-part=@\"%BIN_DIR%\windivert.filter\windivert_part.stun.txt\" --wf-raw-part=@\"%BIN_DIR%\windivert.filter\windivert_part.quic_initial_ietf.txt\" --filter-tcp=80 --hostlist-auto=\"%AUTOLIST%\" --hostlist-auto-fail-threshold=2 --hostlist-exclude=\"%EXCLUDE%\" --dpi-desync=fake,fakedsplit --dpi-desync-autottl=2 --dpi-desync-fooling=md5sig --new --filter-tcp=443 --hostlist-auto=\"%AUTOLIST%\" --hostlist-auto-fail-threshold=2 --hostlist-exclude=\"%EXCLUDE%\" --dpi-desync=multidisorder --dpi-desync-split-pos=2,midsld --dpi-desync-split-seqovl=1 --new --filter-l7=quic --hostlist-auto=\"%AUTOLIST%\" --hostlist-auto-fail-threshold=2 --hostlist-exclude=\"%EXCLUDE%\" --dpi-desync=fake --dpi-desync-repeats=11 --new --filter-l7=discord,stun --dpi-desync=fake"
 
 echo Stopping any existing service...
 net stop zapret >nul 2>&1
